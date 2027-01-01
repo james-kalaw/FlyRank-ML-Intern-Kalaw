@@ -111,14 +111,14 @@ Submission = repo URL `https://github.com/james-kalaw/FlyRank-ML-Intern-Kalaw` o
 | ML-02 | `w01_research_question.ipynb` | Submitted 2026-11-18 | Lane 1 chosen; frame; 3 numbers |
 | ML-03 | `w02_ml_task_framing.ipynb` | Complete 2026-11-19 (confirm portal submission) | Signal analysis; outcome; decline-gap metric (F7–F15) |
 | ML-04 | `w03_data_contract.ipynb` | Complete 2026-11-20 (confirm portal submission) | Feb → Mar contract on warehouse; 3 queries; leak trap (W1–W8) |
-| ML-05 | `w03_feature_leakage_check.ipynb` | Optional (card retired 2026-07-13; core moved to ML-04) | Not done |
-| ML-06 | `w04_signal_audit.ipynb` | Optional (card retired 2026-07-13; core moved to ML-07) | Not done |
+| ML-05 | (skeleton removed) | Optional (card retired 2026-07-13; core moved to ML-04) | Skipped; empty skeleton removed 2027-01-01 so CI's final-state check passes |
+| ML-06 | (skeleton removed) | Optional (card retired 2026-07-13; core moved to ML-07) | Skipped; empty skeleton removed 2027-01-01 so CI's final-state check passes |
 | ML-07 | `w04_baseline_score.ipynb` | Complete 2026-11-21 (confirm portal submission) | Signal checks, EDA charts, feedly-first rule, top-10 review (B1–B12) |
 | ML-08 | `w05_model.ipynb` | Complete 2026-11-23 (run in Colab; merged in PR #13; submit on the portal) | LR vs RF vs GB vs baseline, grouped by client (M1–M12) |
-| ML-09 | `w06_validation_audit.ipynb` | **Next** (plan in Section 10) | Paper claims audit; honest split before/after; leakage audit; claim rewrite |
-| ML-10 | `w07_action_playbook.ipynb` | | |
-| ML-11 | `capstone.ipynb` + deployed paper | | URL goes in `submission/paper_url.txt` |
-| ML-12 | closing cells of `capstone.ipynb` | | 5-min demo outline, social post, employer summary |
+| ML-09 | `w06_validation_audit.ipynb` | Complete (run in Colab; PRs #15–#18) | Claims audit; grouped vs random split; Mar → Apr test; leak test; `validation_metrics.json` |
+| ML-10 | `w07_action_playbook.ipynb` | Complete (run in Colab; PRs #19–#21) | April review list, archetypes, 15-min review cost, retrain rule; `playbook_metrics.json` |
+| ML-11 | `capstone.ipynb` + deployed paper | Complete (PRs #22–#24) | Paper live at https://james-kalaw.github.io/FlyRank-ML-Intern-Kalaw/ (URL in `submission/paper_url.txt`) |
+| ML-12 | closing cells of `capstone.ipynb` | Complete (PR #22) | 5-min demo outline, social post, employer summary |
 
 ---
 
