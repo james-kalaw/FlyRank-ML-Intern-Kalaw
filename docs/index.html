@@ -49,7 +49,6 @@
   /* Hero (FlyRank banner) */
   .hero-wrap { background: linear-gradient(180deg, var(--mint-tint) 0%, var(--paper) 100%); border-bottom: 1px solid var(--rule); }
   header.hero { max-width: 1200px; margin: 0 auto; padding: 52px 24px 34px; }
-  .kicker { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink); background: var(--mint); border-radius: 999px; padding: 4px 12px; margin: 0 0 18px; }
   h1 { font-family: var(--head); font-weight: 800; letter-spacing: -0.025em; font-size: clamp(34px, 5vw, 56px); line-height: 1.06; margin: 0 0 18px; max-width: 920px; }
   .dek { font-size: 20px; color: var(--muted); max-width: 820px; margin: 0 0 22px; line-height: 1.55; }
   .byline { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; font-size: 14.5px; color: var(--muted); }
@@ -79,26 +78,33 @@
   .toc-foot a.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--rule); }
   .toc-foot a:hover { filter: brightness(0.97); }
 
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--mint-deep); outline-offset: 2px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .progress i { transition: none; } }
+
+  main p, main ul, main ol:not(.recs), main h3 { max-width: 36em; }   /* about 75 characters a line */
+  .abstract, .insights { max-width: calc(36em + 58px); }   /* cards hug the text; charts and tables keep the full width */
+  .recs { max-width: calc(36em + 82px); }
+
   /* Sections */
   section { margin-bottom: 44px; scroll-margin-top: 20px; }
   h2 { font-family: var(--head); font-weight: 700; letter-spacing: -0.015em; font-size: 31px; line-height: 1.2; margin: 0 0 16px; display: flex; align-items: center; gap: 12px; }
   h2 .num { flex: 0 0 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; background: var(--ink); color: var(--mint); }
-  h3 { font-family: var(--head); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; margin: 28px 0 8px; }
+  h3 { font-family: var(--head); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; line-height: 1.3; margin: 28px 0 8px; }
   p { margin: 0 0 16px; }
   ul, ol { padding-left: 24px; margin: 0 0 16px; }
   li { margin-bottom: 6px; }
 
   /* Abstract + key insights */
-  .abstract { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 28px 10px; margin: 0 0 24px; border-top: 5px solid var(--mint); }
+  .abstract { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 24px 28px 10px; margin: 0 0 24px; border-top: 5px solid var(--mint); }
   .abstract h2 { font-size: 24px; margin-bottom: 10px; }
   .insights { background: var(--mint-tint); border: 1px solid #cfeedd; border-radius: var(--radius); padding: 24px 28px 10px; margin-bottom: 44px; }
   .insights h2 { font-size: 24px; margin-bottom: 14px; }
   .insights ol { counter-reset: k; list-style: none; padding: 0; }
-  .insights li { counter-increment: k; position: relative; padding-left: 46px; margin-bottom: 16px; }
-  .insights li::before { content: counter(k); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--mint); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+  .insights li { position: relative; padding-left: 26px; margin-bottom: 16px; }
+  .insights li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 10px; height: 10px; border-radius: 3px; background: var(--mint-deep); }
 
   /* Figures */
-  figure.chart { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); margin: 24px 0 28px; padding: 22px 24px 16px; }
+  figure.chart { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; margin: 24px 0 28px; padding: 22px 24px 16px; }
   figure.chart .ftitle { font-family: var(--head); font-weight: 700; font-size: 19.5px; letter-spacing: -0.01em; line-height: 1.35; margin: 0 0 4px; }
   figure.chart .fsub { color: var(--muted); font-size: 15px; margin: 0 0 12px; line-height: 1.5; }
   figure.chart .imgwrap a { display: block; }
@@ -107,12 +113,12 @@
   figure.chart figcaption .source { display: block; color: var(--muted); font-size: 13px; margin-top: 6px; }
 
   /* Tables */
-  .table-wrap { overflow-x: auto; margin: 16px 0 24px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .table-wrap { overflow-x: auto; margin: 16px 0 24px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; }
   table { border-collapse: collapse; width: 100%; font-size: 15px; }
   caption { text-align: left; font-family: var(--head); font-weight: 700; font-size: 16px; padding: 14px 16px 8px; }
   th, td { padding: 9px 16px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; white-space: normal; }
-  thead th { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #f6f9f7; }
+  thead th { font-size: 13.5px; font-weight: 600; color: var(--muted); background: #f6f9f7; }
   tr.hl td { background: var(--mint-tint); font-weight: 600; }
   tr.rule-row td:first-child { box-shadow: inset 4px 0 0 var(--blue); }
   tr.hl td:first-child { box-shadow: inset 4px 0 0 var(--mint-deep); }
@@ -120,7 +126,7 @@
 
   /* Stat tiles */
   .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 24px; }
-  .tile { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; }
+  .tile { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
   .tile .big { font-family: var(--head); font-weight: 800; font-size: 42px; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); }
   .tile.good .big { color: var(--mint-deep); }
   .tile .lbl { font-size: 14.5px; color: var(--muted); }
@@ -139,7 +145,7 @@
   footer.credit p { font-size: 16.5px; }
 
   @media (max-width: 960px) {
-    .layout, footer.credit .inner { grid-template-columns: 1fr; gap: 0; }
+    .layout, footer.credit .inner { grid-template-columns: 1fr; gap: 0; max-width: 808px; }
     nav.toc { position: static; margin-bottom: 28px; }
     nav.toc ol { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
     .band-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -166,7 +172,6 @@
 
 <div class="hero-wrap">
 <header class="hero">
-  <p class="kicker">Search visibility research</p>
   <h1>Which signals go with a page losing Google visibility?</h1>
   <p class="dek">A test of common SEO beliefs on 65,756 real pages from FlyRank's search warehouse, and a review queue built only from what held up.</p>
   <div class="byline"><span class="chip"><strong>James Kalaw</strong></span><span class="chip">Machine Learning intern, FlyRank</span><span class="chip">January 2027</span><span class="chip">Data: February–April 2026</span></div>
@@ -229,6 +234,7 @@
         <li><strong>Content:</strong> one row per page with its content type, creation date and keyword search volume.</li>
         <li><strong>Clients:</strong> the day each client's Search Console data starts.</li>
       </ul>
+      <p>In the analysis, <strong>one row is one page in one month pair</strong>: its signals from the first month and its outcome from the next.</p>
       <div class="table-wrap">
         <table>
           <caption>The two frames: signals from one month, outcome from the next</caption>
@@ -270,31 +276,32 @@
         <li><strong>Next month:</strong> trained on February → March and tested on March → April without refitting.</li>
       </ul>
       <h3>Leakage checks</h3>
-      <p>Every signal ends the day before the decision day (checked in code). No outcome, ID, snapshot-date or product-flag column is used. The clicks-versus-peers signal is rebuilt from training pages only. Finally, a <strong>deliberate leak</strong>: adding the outcome month's impressions as a signal pushed the AUC from 0.594 to 0.994 in one test and from 0.545 to 1.000 in another. The honest scores are nowhere near that, so no signal was quietly carrying the answer.</p>
+      <p>Every signal ends the day before the decision day (checked in code). No outcome, ID, snapshot-date or product-flag column is used. The clicks-versus-peers signal is rebuilt from training pages only.</p>
+      <p>Finally, a <strong>deliberate leak</strong>: adding the outcome month's impressions as a signal pushed the AUC from 0.594 to 0.994 in one test and from 0.545 to 1.000 in another. The honest scores are nowhere near that, so no signal was quietly carrying the answer.</p>
     </section>
 
     <section id="results">
       <h2><span class="num">4</span>Results</h2>
 
-      <h3>4.1 Which signals went with a decline</h3>
+      <h3>4.1 Content type stood out; page age and search volume did not</h3>
       <figure class="chart">
         <p class="ftitle">Feedly articles declined about twice as often as other pages</p>
         <p class="fsub">Share of pages whose impressions per day fell more than 20%, February → March 2026, for pages with and without each signal</p>
         <div class="imgwrap"><a href="img/fig1_signals.svg" title="Open the chart full size"><img src="img/fig1_signals.svg" alt="Dot chart. Feedly articles declined at 53.3% vs about 25% without; no search volume 42.9%; average position below 1, 42.2%; under half the clicks of same-rank pages 28.8%; zero clicks 29.2%; in Google's top 3, 28.1%; over 5 times the clicks of same-rank pages 25.4%. All pages: 25.1%."></a></div>
         <figcaption>Content type was the strongest signal; a page's clicks compared with pages at the same rank helped a little; very high relative clicks made no difference.
-          <span class="source">Source: FlyRank ML Internship dataset, 65,756 pages, 26 clients · analysis: <a href="https://github.com/james-kalaw/FlyRank-ML-Intern-Kalaw/blob/main/work/notebooks/w07_action_playbook.ipynb">w07_action_playbook.ipynb</a></span></figcaption>
+          <span class="source">Source: FlyRank ML Internship dataset, 65,756 pages, 26 clients. Analysis: <a href="https://github.com/james-kalaw/FlyRank-ML-Intern-Kalaw/blob/main/work/notebooks/w07_action_playbook.ipynb">w07_action_playbook.ipynb</a></span></figcaption>
       </figure>
       <p><strong>What did not hold:</strong> page age and keyword search volume. Every page-age group stayed within 1.9 points of the 25.1% base rate, and every search-volume group within 1.7 points. In the April month the age groups moved up and down with no steady direction. On this data, "older pages decline" is not supported.</p>
       <p>Two more patterns are worth noting. Pages in Google's top 3 declined <em>more</em> often than the rest (28.1% vs 24.4%), the opposite of "low-ranked pages are the ones at risk". And all feedly pages lack keyword volume, which explains most of the "no search volume" group.</p>
       <p>The feedly result is concentrated: 704 pages, 45% of them from one client. It still held inside each of the five clients with 20+ feedly pages, and feedly pages outside the largest client declined at 57.9%. In the April month, though, it held inside only two of those five clients, so it is a directional pattern, not a rule about the content type.</p>
 
-      <h3>4.2 Model vs rule, on clients the model never saw</h3>
+      <h3>4.2 On clients it never saw, the model edged out the rule</h3>
       <figure class="chart">
         <p class="ftitle">A simple model ranked declining pages slightly ahead of a one-line rule</p>
         <p class="fsub">Of the top 100 pages on each list, share that really declined. February → March 2026, every score from a model that never saw the page's client</p>
         <div class="imgwrap"><a href="img/fig2_model_vs_rule.svg" title="Open the chart full size"><img src="img/fig2_model_vs_rule.svg" alt="Bar chart of top-100 precision: Logistic Regression 54%, one-line rule 51%, Random Forest 47%, Gradient Boosting 35%, random picking 25%. Base rate 25.1%."></a></div>
         <figcaption>Both the model and the rule found declining pages at about twice the random rate; the more complex models did worse at the top of the list.
-          <span class="source">Source: FlyRank ML Internship dataset · analysis: <a href="https://github.com/james-kalaw/FlyRank-ML-Intern-Kalaw/blob/main/work/notebooks/w05_model.ipynb">w05_model.ipynb</a></span></figcaption>
+          <span class="source">Source: FlyRank ML Internship dataset. Analysis: <a href="https://github.com/james-kalaw/FlyRank-ML-Intern-Kalaw/blob/main/work/notebooks/w05_model.ipynb">w05_model.ipynb</a></span></figcaption>
       </figure>
       <div class="table-wrap">
         <table>
@@ -318,19 +325,20 @@
         <p class="fsub">Top-100 precision on the same 65,756 pages, scored two ways: holding out whole clients, or shuffling pages at random</p>
         <div class="imgwrap"><a href="img/fig3_split_matters.svg" title="Open the chart full size"><img src="img/fig3_split_matters.svg" alt="Dumbbell chart. Logistic Regression: 54% grouped by client, 58% with a random split. Random Forest: 51% grouped by client, 80% with a random split."></a></div>
         <figcaption>With a random split, pages from the same client sit on both sides of the test, and the Random Forest learned to recognise clients rather than signals that carry over.
-          <span class="source">Source: FlyRank ML Internship dataset · analysis: <a href="https://github.com/james-kalaw/FlyRank-ML-Intern-Kalaw/blob/main/work/notebooks/w06_validation_audit.ipynb">w06_validation_audit.ipynb</a></span></figcaption>
+          <span class="source">Source: FlyRank ML Internship dataset. Analysis: <a href="https://github.com/james-kalaw/FlyRank-ML-Intern-Kalaw/blob/main/work/notebooks/w06_validation_audit.ipynb">w06_validation_audit.ipynb</a></span></figcaption>
       </figure>
       <p>Had I trusted the random split, I would have picked the wrong model by a wide margin (80% vs 58%). The simpler model moved only 4 points, which is one reason it was kept.</p>
 
-      <h3>4.4 One month later</h3>
+      <h3>4.4 One month later, the model's lead grew</h3>
       <figure class="chart">
         <p class="ftitle">In the next month, the model still ranked declining pages ahead of the rule</p>
         <p class="fsub">Trained on February → March, tested on March → April 2026 without refitting. Top-100 precision; 51.6% of all pages declined that month</p>
         <div class="imgwrap"><a href="img/fig4_next_month.svg" title="Open the chart full size"><img src="img/fig4_next_month.svg" alt="Bar chart of top-100 precision in April: Logistic Regression 79%, one-line rule 70%, random picking 53%. Base rate 51.6%."></a></div>
         <figcaption>The lead over the rule grew to 9 points, but April was an unusual month, so the advantage over blind guessing was smaller than in March.
-          <span class="source">Source: FlyRank ML Internship dataset, 92,329 pages, 38 clients · analysis: <a href="https://github.com/james-kalaw/FlyRank-ML-Intern-Kalaw/blob/main/work/notebooks/w06_validation_audit.ipynb">w06_validation_audit.ipynb</a></span></figcaption>
+          <span class="source">Source: FlyRank ML Internship dataset, 92,329 pages, 38 clients. Analysis: <a href="https://github.com/james-kalaw/FlyRank-ML-Intern-Kalaw/blob/main/work/notebooks/w06_validation_audit.ipynb">w06_validation_audit.ipynb</a></span></figcaption>
       </figure>
-      <p>April deserves care. Half of all pages declined, against a quarter in March. I checked whether missing data caused this: clients with complete data in both months declined even more (53.8%) than clients with missing days (29.5%), so it was not missing data. Total impressions for those clients actually rose 5.3%, while most individual pages fell, and some clients dropped almost entirely at once. The model's scores stayed at their March level (average 23.3% against 51.6% real), so they should be read as an order, not as chances.</p>
+      <p>April deserves care. Half of all pages declined, against a quarter in March. I checked whether missing data caused this: clients with complete data in both months declined even more (53.8%) than clients with missing days (29.5%), so it was not missing data.</p>
+      <p>Total impressions for those clients actually rose 5.3%, while most individual pages fell, and some clients dropped almost entirely at once. The model's scores stayed at their March level (average 23.3% against 51.6% real), so they should be read as an order, not as chances.</p>
     </section>
 
     <section id="limitations">
@@ -370,12 +378,15 @@
         <div class="tile good"><div class="big">2,170</div><div class="lbl">monthly clicks on the top 100 when limited to pages with 10+ clicks</div></div>
       </div>
       <figure class="chart">
-        <p class="ftitle">The list saved about 10 minutes of review per declining page found</p>
+        <p class="ftitle">The list needed about 10 fewer minutes of review per declining page found than random picking</p>
         <p class="fsub">Minutes of review per page that really declined, reviewing the top 100 at an assumed 15 minutes per page (April 2026)</p>
         <div class="imgwrap"><a href="img/fig5_minutes_per_find.svg" title="Open the chart full size"><img src="img/fig5_minutes_per_find.svg" alt="Bar chart: model's list 19.0 minutes per declining page found, one-line rule 21.4 minutes, random picking 29.1 minutes."></a></div>
         <figcaption>Minutes per useful find is used instead of money, because the value of catching one decline was not measured.
-          <span class="source">Source: FlyRank ML Internship dataset · analysis: <a href="https://github.com/james-kalaw/FlyRank-ML-Intern-Kalaw/blob/main/work/notebooks/w07_action_playbook.ipynb">w07_action_playbook.ipynb</a></span></figcaption>
+          <span class="source">Source: FlyRank ML Internship dataset. Analysis: <a href="https://github.com/james-kalaw/FlyRank-ML-Intern-Kalaw/blob/main/work/notebooks/w07_action_playbook.ipynb">w07_action_playbook.ipynb</a></span></figcaption>
       </figure>
+      <h3>When a recommendation would be wrong</h3>
+      <p>Each one can be wrong for a given page. The drop may come from the whole client rather than the page (recommendation 5). The page's content type or search volume may have changed since publishing, because both come from a present-day table. And the list itself may be stale, so check the warning signs below before using it.</p>
+
       <h3>What should never be automated</h3>
       <ul>
         <li>Editing, rewriting, publishing, deleting or redirecting a page because it is on the list.</li>
