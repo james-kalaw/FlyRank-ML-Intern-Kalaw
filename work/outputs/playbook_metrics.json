@@ -1,0 +1,209 @@
+{
+  "list": "April list: trained on Feb -> Mar, scored on March facts, checked against April",
+  "pages": 92329,
+  "clients": 38,
+  "declined_in_april_pct": 51.6,
+  "precision_at_100": 79.0,
+  "precision_at_500": 69.4,
+  "rule_precision_at_100": 70.0,
+  "review_minutes_per_page": 15,
+  "cost_vs_value": [
+    {
+      "pages reviewed": 100,
+      "method": "Model's list",
+      "review hours": 25.0,
+      "declining pages found": 79.0,
+      "minutes per declining page found": 19.0
+    },
+    {
+      "pages reviewed": 100,
+      "method": "Simple rule (feedly first)",
+      "review hours": 25.0,
+      "declining pages found": 70.0,
+      "minutes per declining page found": 21.4
+    },
+    {
+      "pages reviewed": 100,
+      "method": "Random picking (expected)",
+      "review hours": 25.0,
+      "declining pages found": 51.6,
+      "minutes per declining page found": 29.1
+    },
+    {
+      "pages reviewed": 500,
+      "method": "Model's list",
+      "review hours": 125.0,
+      "declining pages found": 347.0,
+      "minutes per declining page found": 21.6
+    },
+    {
+      "pages reviewed": 500,
+      "method": "Simple rule (feedly first)",
+      "review hours": 125.0,
+      "declining pages found": 326.0,
+      "minutes per declining page found": 23.0
+    },
+    {
+      "pages reviewed": 500,
+      "method": "Random picking (expected)",
+      "review hours": 125.0,
+      "declining pages found": 257.8,
+      "minutes per declining page found": 29.1
+    }
+  ],
+  "archetype_mix": [
+    {
+      "archetype": "Data quirk",
+      "top 100": 0,
+      "top 500": 0
+    },
+    {
+      "archetype": "Model blind spot",
+      "top 100": 0,
+      "top 500": 0
+    },
+    {
+      "archetype": "Top-ranked feedly page",
+      "top 100": 2,
+      "top 500": 11
+    },
+    {
+      "archetype": "Feedly page",
+      "top 100": 98,
+      "top 500": 489
+    },
+    {
+      "archetype": "Low-CTR page",
+      "top 100": 0,
+      "top 500": 0
+    },
+    {
+      "archetype": "Top-ranked page",
+      "top 100": 0,
+      "top 500": 0
+    },
+    {
+      "archetype": "Other risk",
+      "top 100": 0,
+      "top 500": 0
+    }
+  ],
+  "top500_by_archetype": [
+    {
+      "archetype": "Top-ranked feedly page",
+      "pages": 11,
+      "declined_in_april_pct": 90.9
+    },
+    {
+      "archetype": "Feedly page",
+      "pages": 489,
+      "declined_in_april_pct": 68.9
+    }
+  ],
+  "risk_vs_value_top100": [
+    {
+      "top 100 of": "All pages (risk order)",
+      "declined_in_april_%": 79.0,
+      "march_clicks_total": 0,
+      "median_march_impressions": 135,
+      "feedly_pages": 100,
+      "clients": 7
+    },
+    {
+      "top 100 of": "Only pages with 10+ March clicks",
+      "declined_in_april_%": 45.0,
+      "march_clicks_total": 2170,
+      "median_march_impressions": 2972,
+      "feedly_pages": 53,
+      "clients": 10
+    }
+  ],
+  "min_clicks_value_view": 10,
+  "retrain_check": "T1 and T6 fired this month (first time) -> keep using the list only to SORT; retrain if they fire again next month",
+  "reason_code_evidence_feb_mar": [
+    {
+      "reason_code": "FEEDLY",
+      "pages_feb": 704,
+      "declined_with_code_%": 53.3,
+      "declined_without_%": 24.8,
+      "gap_pts": 28.5
+    },
+    {
+      "reason_code": "TOP_RANK",
+      "pages_feb": 12026,
+      "declined_with_code_%": 28.1,
+      "declined_without_%": 24.4,
+      "gap_pts": 3.7
+    },
+    {
+      "reason_code": "LOW_CTR_VS_PEERS",
+      "pages_feb": 34346,
+      "declined_with_code_%": 28.8,
+      "declined_without_%": 21.1,
+      "gap_pts": 7.7
+    },
+    {
+      "reason_code": "NO_SEARCH_VOLUME",
+      "pages_feb": 1346,
+      "declined_with_code_%": 42.9,
+      "declined_without_%": 24.7,
+      "gap_pts": 18.2
+    },
+    {
+      "reason_code": "POSITION_BELOW_1",
+      "pages_feb": 1251,
+      "declined_with_code_%": 42.2,
+      "declined_without_%": 24.8,
+      "gap_pts": 17.4
+    },
+    {
+      "reason_code": "ZERO_CLICKS",
+      "pages_feb": 23700,
+      "declined_with_code_%": 29.2,
+      "declined_without_%": 22.8,
+      "gap_pts": 6.4
+    },
+    {
+      "reason_code": "EXTREME_CTR",
+      "pages_feb": 1072,
+      "declined_with_code_%": 25.4,
+      "declined_without_%": 25.1,
+      "gap_pts": 0.3
+    }
+  ],
+  "triggers": [
+    {
+      "trigger": "T1 Base-rate shift",
+      "value": "25.1% -> 51.6% (+26.4 pts)",
+      "status": "FIRES"
+    },
+    {
+      "trigger": "T2 List no better than the rule",
+      "value": "model 79.0% vs rule 70.0%",
+      "status": "ok"
+    },
+    {
+      "trigger": "T3 Input drift",
+      "value": "1 of 6 checks moved",
+      "status": "FIRES"
+    },
+    {
+      "trigger": "T4 One client dominates",
+      "value": "54% of the top 100 (client 11)",
+      "status": "FIRES"
+    },
+    {
+      "trigger": "T5 Client-wide drop",
+      "value": "8 client(s) with 500+ pages and >70% declining",
+      "status": "FIRES"
+    },
+    {
+      "trigger": "T6 Scores out of line",
+      "value": "avg score 23.3% vs real 51.6% (+28.2 pts)",
+      "status": "FIRES"
+    }
+  ],
+  "seed": 42,
+  "sklearn": "1.6.1",
+  "note": "Rebuilt from the printed outputs of the committed run notebook."
+}
